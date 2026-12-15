@@ -1,4 +1,4 @@
-﻿const urlApi = "http://127.0.0.1:8000";
+const urlApi = window.location.protocol === "file:" ? "http://127.0.0.1:8000" : window.location.origin;
 const header = document.querySelector(".site-header");
 const menuButton = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
@@ -96,7 +96,7 @@ async function consultarCitas() {
 }
 async function consultar() {
   try { await Promise.all([consultarPaseadores(), consultarMascotas(), consultarCitas()]); }
-  catch (error) { mostrarMensaje("No se pudo conectar con la API. Inicia el servidor Python en http://127.0.0.1:8000.", true); }
+  catch (error) { mostrarMensaje("No se pudo conectar con la API. Abre el sitio desde el servidor de IApperrona.", true); }
 }
 async function guardarPaseador() {
   const datos = { nombre: document.querySelector("#paseadorNombre").value, telefono: document.querySelector("#paseadorTelefono").value, zona: document.querySelector("#paseadorZona").value, precio: Number(document.querySelector("#paseadorPrecio").value) };

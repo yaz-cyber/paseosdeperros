@@ -1,19 +1,24 @@
 # IApperrona
 
-Proyecto de paseo y cuidado de mascotas.
+Proyecto de paseo y cuidado de mascotas con una página web y una API FastAPI para paseadores, mascotas y citas.
 
-## Sitio web
+## Publicar la aplicación completa
 
-La página estática se publica desde `iapperrona/` con GitHub Pages. Cuando el despliegue termine, estará disponible en:
+El archivo `render.yaml` configura el despliegue de la página y la API como un solo servicio. En Render, crea un **Blueprint** y conecta este repositorio (`yaz-cyber/paseosdeperros`). Render detectará la configuración y publicará la aplicación en una dirección `onrender.com`. La web y los formularios funcionarán desde esa dirección.
 
-https://yaz-cyber.github.io/paseosdeperros/
+El servicio gratuito de Render permite probar el registro y la gestión de los datos, pero su sistema de archivos es temporal: al reiniciar, suspender o volver a desplegar el servicio, se pierden los registros de SQLite. Para conservarlos se requiere una base de datos persistente. El servicio gratuito también puede tardar alrededor de un minuto en responder después de un periodo sin visitas.
 
-## Aplicación Python
+## GitHub Pages
 
-La API FastAPI y la interfaz CRUD original están en la raíz y en `vista/`. Para ejecutar la API localmente:
+El flujo de `.github/workflows/pages.yml` publica la página estática desde `iapperrona/`. Para activarlo, en los ajustes del repositorio selecciona **Pages → Build and deployment → Source → GitHub Actions**. GitHub Pages solo sirve archivos estáticos; los formularios conectados a la API funcionan desde la dirección de Render.
+
+## Ejecución local
+
+Instala las dependencias y ejecuta FastAPI desde la carpeta raíz:
 
 ```powershell
+pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-La página GitHub Pages muestra el frontend estático. Para que los formularios CRUD funcionen en línea, la API FastAPI también debe desplegarse en un servidor accesible desde Internet y configurarse como URL del frontend.
+Abre `http://127.0.0.1:8000` para usar la web con sus formularios.
